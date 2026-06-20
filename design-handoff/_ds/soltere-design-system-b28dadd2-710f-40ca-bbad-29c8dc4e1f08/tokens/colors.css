@@ -1,0 +1,43 @@
+/* Soltere — Graphite Monochrome palette
+   Graphite is the default surface everywhere; light for text; silver for
+   metal/lines/most accents. Ember is the single warm spark — used sparingly. */
+:root {
+  /* ---- Base palette ---- */
+  --graphite:        #14151A; /* base / default surface */
+  --surface:         #20222B; /* cards, raised panels */
+  --silver:          #9AA3B0; /* metal, lines, most accents */
+  --ember:           #D5613C; /* single warm spark — rare */
+  --light:           #ECEDEF; /* primary text */
+
+  /* ---- Tonal extensions (derived, for depth) ---- */
+  --graphite-deep:   #0D0E12; /* below-base wells, footers */
+  --surface-raised:  #2A2D38; /* hover / elevated panels */
+  --line:            #353947; /* hairline borders on dark */
+  --silver-dim:      #6B7280; /* muted metal, disabled metal */
+  --ember-deep:      #B44C2C; /* ember pressed / hover-dark */
+  --ember-soft:      #E8845F; /* ember on hover-light */
+
+  /* ---- Ink scale (text on graphite) ---- */
+  --ink-1:           #ECEDEF; /* primary text */
+  --ink-2:           #B7BCC6; /* secondary text */
+  --ink-3:           #828896; /* tertiary / captions */
+  --ink-4:           #565C68; /* faint / placeholders */
+
+  /* ---- Semantic aliases ---- */
+  --bg-base:         var(--graphite);
+  --bg-deep:         var(--graphite-deep);
+  --surface-card:    var(--surface);
+  --surface-hover:   var(--surface-raised);
+  --border-hairline: var(--line);
+  --border-metal:    var(--silver-dim);
+
+  --text-primary:    var(--ink-1);
+  --text-secondary:  var(--ink-2);
+  --text-muted:      var(--ink-3);
+  --text-faint:      var(--ink-4);
+  --text-on-ember:   #FBEDE7;
+
+  --accent:          var(--silver);   /* default accent = metal */
+  --accent-spark:    var(--ember);    /* reserved warm spark */
+  --focus-ring:      var(--silver);
+}

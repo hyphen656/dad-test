@@ -1,0 +1,49 @@
+/* Soltere — Typography
+   Display: Cormorant Garamond (elegant high-contrast serif) — headlines, emotion.
+   Body: Inter (clean geometric sans) — all running text.
+   Label: Space Mono (letterspaced uppercase) — spec callouts, eyebrows, technical. */
+:root {
+  /* ---- Families ---- */
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-label:   'Space Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* ---- Display scale (Cormorant) — large, light, high-contrast ---- */
+  --display-2xl: 96px;
+  --display-xl:  72px;
+  --display-lg:  56px;
+  --display-md:  44px;
+  --display-sm:  32px;
+
+  /* ---- Body scale (Inter) ---- */
+  --text-xl:  20px;
+  --text-lg:  18px;
+  --text-md:  16px;
+  --text-sm:  14px;
+  --text-xs:  13px;
+
+  /* ---- Label scale (Space Mono, uppercase, tracked) ---- */
+  --label-md: 13px;
+  --label-sm: 11px;
+
+  /* ---- Weights ---- */
+  --weight-display:        400; /* display runs light */
+  --weight-display-medium: 500;
+  --weight-body:           400;
+  --weight-body-medium:    500;
+  --weight-body-semibold:  600;
+  --weight-label:          400;
+  --weight-label-bold:     700;
+
+  /* ---- Line heights ---- */
+  --leading-display: 1.04;
+  --leading-tight:   1.2;
+  --leading-body:    1.6;
+  --leading-snug:    1.4;
+
+  /* ---- Letter spacing ---- */
+  --tracking-display: -0.01em;  /* slight tighten on big serif */
+  --tracking-body:    0;
+  --tracking-label:   0.18em;   /* the signature wide mono tracking */
+  --tracking-label-sm:0.22em;
+}

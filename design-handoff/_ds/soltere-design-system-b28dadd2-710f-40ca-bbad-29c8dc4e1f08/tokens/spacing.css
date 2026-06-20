@@ -1,0 +1,43 @@
+/* Soltere — Spacing, radii, borders, shadows, motion.
+   Restraint is the rule: tight radii, hairline borders, quiet shadows. */
+:root {
+  /* ---- Spacing scale (4px base) ---- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+
+  /* ---- Radii — surgical, minimal rounding ---- */
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-lg:   8px;
+  --radius-pill: 999px;
+
+  /* ---- Borders ---- */
+  --border-width: 1px;
+  --border-hairline-c: var(--line);
+
+  /* ---- Shadows — quiet, deep, never colorful ---- */
+  --shadow-sm:  0 1px 2px rgba(0,0,0,0.40);
+  --shadow-md:  0 6px 20px rgba(0,0,0,0.45);
+  --shadow-lg:  0 18px 50px rgba(0,0,0,0.55);
+  --shadow-inset-line: inset 0 0 0 1px var(--line);
+  --shadow-ember-glow: 0 0 0 1px rgba(213,97,60,0.35), 0 8px 28px rgba(213,97,60,0.18);
+
+  /* ---- Motion — calm, precise, no bounce ---- */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1); /* @kind other */
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1); /* @kind other */
+  --dur-fast:   140ms; /* @kind other */
+  --dur-base:   220ms; /* @kind other */
+  --dur-slow:   420ms; /* @kind other */
+
+  /* ---- Layout ---- */
+  --maxw-prose:   680px;
+  --maxw-content: 1200px;
+}

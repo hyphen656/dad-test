@@ -1,0 +1,38 @@
+/* Soltere — global base + helpful utility primitives built on the tokens.
+   Kept minimal; consumers can use these or the raw custom properties. */
+
+:root { color-scheme: dark; }
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Eyebrow / technical label — the signature mono device */
+.sol-eyebrow {
+  font-family: var(--font-label);
+  font-size: var(--label-md);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Display headline */
+.sol-display {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  color: var(--text-primary);
+}
+
+/* Hairline divider */
+.sol-rule {
+  border: none;
+  border-top: 1px solid var(--border-hairline);
+}

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/soltere-design-system-b28dadd2-710f-40ca-bbad-29c8dc4e1f08/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/soltere-design-system-b28dadd2-710f-40ca-bbad-29c8dc4e1f08/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/soltere-design-system-b28dadd2-710f-40ca-bbad-29c8dc4e1f08/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/soltere-design-system-b28dadd2-710f-40ca-bbad-29c8dc4e1f08/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/soltere-design-system-b28dadd2-710f-40ca-bbad-29c8dc4e1f08/tokens/base.css">
+  <link rel="stylesheet" href="_ds/soltere-design-system-b28dadd2-710f-40ca-bbad-29c8dc4e1f08/styles.css">
+  <script src="_ds/soltere-design-system-b28dadd2-710f-40ca-bbad-29c8dc4e1f08/_ds_bundle.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes solPlumb { 0% { transform: scaleY(0); opacity: 0; } 100% { transform: scaleY(1); opacity: 1; } }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+  </style>
+</helmet>
+
+<div id="top" style="background: var(--graphite); color: var(--text-primary); font-family: var(--font-body); min-height: 100vh; overflow-x: hidden;">
+
+  <!-- ============ HEADER ============ -->
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 20px 48px; border-bottom: 1px solid var(--border-hairline); position: sticky; top: 0; background: var(--header-bg, rgba(20,21,26,0.72)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: 50;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <sc-if value="{{ lightLogo }}" hint-placeholder-val="{{ true }}"><img src="assets/soltere-logo-white.png" alt="Soltere" style="height: 22px; width: auto;"></sc-if>
+      <sc-if value="{{ darkLogo }}" hint-placeholder-val="{{ false }}"><img src="assets/soltere-logo-graphite.png" alt="Soltere" style="height: 22px; width: auto;"></sc-if>
+      <span style="font-family: var(--font-label); font-size: 13px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--light);">Soltere</span>
+    </div>
+    <nav style="display: flex; gap: 34px; align-items: center;">
+      <a href="#material" style="font-family: var(--font-label); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color 140ms var(--ease-standard);" style-hover="color: var(--light);">The Material</a>
+      <a href="#story" style="font-family: var(--font-label); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color 140ms var(--ease-standard);" style-hover="color: var(--light);">Story</a>
+      <a href="#specs" style="font-family: var(--font-label); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color 140ms var(--ease-standard);" style-hover="color: var(--light);">Specs</a>
+    </nav>
+    <x-import component-from-global-scope="SoltereDesignSystem_b28dad.Button" variant="secondary" size="sm" onClick="{{ goReserve }}" hint-size="auto,38px">Reserve</x-import>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section style="position: relative; min-height: 86vh; display: flex; flex-direction: column; align-items: {{ heroItems }}; justify-content: center; text-align: {{ heroAlign }}; padding: 80px 48px 72px; background: radial-gradient(120% 80% at 50% 4%, #20222B 0%, #14151A 56%, #0D0E12 100%); overflow: hidden;">
+    <div style="position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: var(--hero-texture-image, none); background-size: var(--hero-texture-size, auto); opacity: var(--hero-texture-opacity, 0); transition: opacity 300ms var(--ease-standard); -webkit-mask-image: radial-gradient(82% 82% at 50% 34%, #000 0%, transparent 80%); mask-image: radial-gradient(82% 82% at 50% 34%, #000 0%, transparent 80%);"></div>
+
+    <div style="position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; align-items: {{ heroItems }};">
+    <!-- plumb line -->
+    <div style="width: 1px; height: 56px; background: linear-gradient(to bottom, transparent, var(--silver-dim)); transform-origin: top; animation: solPlumb 700ms var(--ease-out) both; margin-bottom: 28px;"></div>
+
+    <div style="font-family: var(--font-label); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--eyebrow-accent, var(--ember-soft));">Soltere Visto · First release</div>
+
+    <sc-if value="{{ headlinePlain }}" hint-placeholder-val="{{ true }}">
+      <h1 style="font-family: var(--font-display); font-weight: 400; font-size: var(--h-hero, clamp(52px, 8vw, 92px)); line-height: 1.0; letter-spacing: -0.01em; color: var(--light); margin: 22px 0 0; max-width: 14ch; text-wrap: balance;">A piece of space, worn today.</h1>
+    </sc-if>
+    <sc-if value="{{ headlineEmber }}" hint-placeholder-val="{{ false }}">
+      <h1 style="font-family: var(--font-display); font-weight: 400; font-size: var(--h-hero, clamp(52px, 8vw, 92px)); line-height: 1.0; letter-spacing: -0.01em; color: var(--light); margin: 22px 0 0; max-width: 14ch; text-wrap: balance;">A piece of <span style="color: var(--ember); font-style: italic; text-decoration-line: none">space</span>, worn today.</h1>
+    </sc-if>
+
+    <p style="font-family: var(--font-body); font-size: 18px; line-height: 1.6; color: var(--ink-2); max-width: 540px; margin: 26px 0 0; text-wrap: pretty;">The Widmanstätten lattice forms only as a meteorite cools over millions of years in deep space. Every dial is a geometric fingerprint that cannot be made on Earth.</p>
+
+    <div style="display: flex; gap: 14px; margin-top: 38px; justify-content: {{ heroItems }};">
+      <x-import component-from-global-scope="SoltereDesignSystem_b28dad.Button" variant="{{ ctaVariant }}" size="lg" onClick="{{ goReserve }}" hint-size="auto,54px">Reserve yours</x-import>
+      <x-import component-from-global-scope="SoltereDesignSystem_b28dad.Button" variant="secondary" size="lg" onClick="{{ goMaterial }}" hint-size="auto,54px">The material</x-import>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 54px; justify-content: {{ heroItems }}; font-family: var(--font-label); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver-dim);">
+      <span style="color: #ece9e7">42mm</span><span style="color: var(--line);">·</span>
+      <span style="color: #ece9e7">316L steel</span><span style="color: var(--line);">·</span>
+      <span style="color: #ece9e7">Sapphire AR</span><span style="color: var(--line);">·</span>
+      <span style="color: #ece9e7">Miyota OS20</span><span style="color: var(--line);">·</span><span style="color: #ece9e7">5 ATM</span>
+      
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ MATERIAL ============ -->
+  <section id="material" data-reveal="" style="padding: var(--sec-pad-y, 96px) 48px; background: var(--bg-deep); border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline);">
+    <div style="max-width: 980px; margin: 0 auto;">
+      <div style="font-family: var(--font-label); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--text-muted);">The material</div>
+      <blockquote style="font-family: var(--font-display); font-weight: 400; font-size: var(--h-quote, clamp(34px, 5vw, 54px)); line-height: 1.12; color: var(--light); margin: 20px 0 0; letter-spacing: -0.01em; max-width: 16ch;">Forged over millions of years. Finished to outlast us. Worn today.</blockquote>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 60px;">
+        <sc-for list="{{ materialPoints }}" as="pt" hint-placeholder-count="3">
+          <div>
+            <div style="font-family: var(--font-label); font-size: 11px; letter-spacing: 0.2em; color: var(--silver-dim);">{{ pt.n }}</div>
+            <div style="font-family: var(--font-body); font-size: 17px; font-weight: 600; color: var(--light); margin-top: 14px;">{{ pt.title }}</div>
+            <p style="font-family: var(--font-body); font-size: 14px; line-height: 1.6; color: var(--ink-3); margin-top: 10px; text-wrap: pretty;">{{ pt.desc }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TIMELINE / STORY ============ -->
+  <sc-if value="{{ showStory }}" hint-placeholder-val="{{ true }}">
+  <section id="story" data-reveal="" style="padding: var(--sec-pad-y, 96px) 48px; background: var(--graphite);">
+    <div style="max-width: 1100px; margin: 0 auto;">
+      <div style="max-width: 620px;">
+        <div style="font-family: var(--font-label); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--text-muted);">The story · 2018—2026</div>
+        <h2 style="font-family: var(--font-display); font-weight: 400; font-size: var(--h-story, clamp(34px, 5vw, 50px)); line-height: 1.06; color: var(--light); margin: 16px 0 14px;">Eight years from idea to object.</h2>
+        <p style="font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--ink-2); margin: 0; max-width: 480px;">Not here to compete — here to elevate. The Visto took eight years because cosmic material does not forgive shortcuts.</p>
+      </div>
+
+      <div style="position: relative; margin-top: 72px;">
+        <div style="position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: var(--line);"></div>
+        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px;">
+          <sc-for list="{{ milestones }}" as="m" hint-placeholder-count="5">
+            <div style="position: relative; padding-top: 26px;">
+              <div style="position: absolute; top: 0; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--graphite); border: 1px solid var(--silver-dim);"></div>
+              <div style="font-family: var(--font-display); font-size: 30px; color: var(--light); line-height: 1;">{{ m.year }}</div>
+              <div style="font-family: var(--font-label); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver); margin-top: 12px;">{{ m.title }}</div>
+              <p style="font-family: var(--font-body); font-size: 13px; line-height: 1.55; color: var(--ink-3); margin-top: 8px; text-wrap: pretty;">{{ m.desc }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- ============ SPECS ============ -->
+  <section id="specs" data-reveal="" style="padding: var(--sec-pad-y, 96px) 48px; background: var(--bg-deep); border-top: 1px solid var(--border-hairline);">
+    <div style="max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start;">
+      <div>
+        <div style="font-family: var(--font-label); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--text-muted);">Technical</div>
+        <h2 style="font-family: var(--font-display); font-weight: 400; font-size: var(--h-spec, clamp(32px, 4.5vw, 46px)); line-height: 1.06; color: var(--light); margin: 16px 0 18px;">Every claim, grounded by a spec.</h2>
+        <p style="font-family: var(--font-body); font-size: 15px; line-height: 1.6; color: var(--ink-2); margin: 0; max-width: 380px;">No hype stacks. The romance is real because the engineering is. In the box:</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px;">
+          <sc-for list="{{ boxItems }}" as="b" hint-placeholder-count="6">
+            <x-import component-from-global-scope="SoltereDesignSystem_b28dad.Badge" variant="metal" hint-size="auto,24px">{{ b }}</x-import>
+          </sc-for>
+        </div>
+      </div>
+      <x-import component-from-global-scope="SoltereDesignSystem_b28dad.Card" padding="var(--space-6)" hint-size="100%,420px">
+        <sc-for list="{{ specs }}" as="s" hint-placeholder-count="7">
+          <x-import component-from-global-scope="SoltereDesignSystem_b28dad.SpecRow" label="{{ s.label }}" value="{{ s.value }}" hint-size="100%,44px"></x-import>
+        </sc-for>
+      </x-import>
+    </div>
+  </section>
+
+  <!-- ============ RESERVE ============ -->
+  <section id="reserve" data-reveal="" style="padding: var(--sec-pad-y, 96px) 48px; background: var(--graphite); border-top: 1px solid var(--border-hairline);">
+    <div style="max-width: 620px; margin: 0 auto; text-align: center;">
+      <div style="font-family: var(--font-label); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--eyebrow-accent, var(--ember-soft));">Limited first release</div>
+      <h2 style="font-family: var(--font-display); font-weight: 400; font-size: var(--h-reserve, clamp(38px, 5.5vw, 56px)); line-height: 1.04; color: var(--light); margin: 16px 0 14px;">Reserve your Visto.</h2>
+      <p style="font-family: var(--font-body); font-size: 15px; line-height: 1.6; color: var(--ink-2); margin: 0 auto 30px; max-width: 440px;">Eight years from idea to object. Join the list for allocation, pricing, and launch — no spam, one email when it ships.</p>
+
+      <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+        <div style="font-family: var(--font-label); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--silver); border: 1px solid var(--border-metal); border-radius: var(--radius-md); padding: 18px 24px; display: inline-block;">You're on the list — {{ email }}</div>
+      </sc-if>
+      <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ submitWaitlist }}" style="display: flex; gap: 12px; align-items: flex-end; justify-content: center; max-width: 460px; margin: 0 auto;">
+          <div style="flex: 1; text-align: left;">
+            <x-import component-from-global-scope="SoltereDesignSystem_b28dad.Input" label="Email" type="email" placeholder="you@example.com" value="{{ email }}" onChange="{{ onEmail }}" hint-size="100%,68px"></x-import>
+          </div>
+          <x-import component-from-global-scope="SoltereDesignSystem_b28dad.Button" variant="{{ ctaVariant }}" type="submit" hint-size="auto,46px">Join waitlist</x-import>
+        </form>
+      </sc-if>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="padding: 64px 48px 40px; background: var(--bg-deep); border-top: 1px solid var(--border-hairline);">
+    <div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px;">
+      <div>
+        <sc-if value="{{ lightLogo }}" hint-placeholder-val="{{ true }}"><img src="assets/soltere-logo-white.png" alt="Soltere" style="height: 26px; width: auto;"></sc-if>
+        <sc-if value="{{ darkLogo }}" hint-placeholder-val="{{ false }}"><img src="assets/soltere-logo-graphite.png" alt="Soltere" style="height: 26px; width: auto;"></sc-if>
+        <p style="font-family: var(--font-display); font-style: italic; font-size: 20px; color: var(--ink-3); margin: 16px 0 0;">Dream beyond the stars.</p>
+      </div>
+      <sc-for list="{{ footerCols }}" as="col" hint-placeholder-count="3">
+        <div>
+          <div style="font-family: var(--font-label); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted);">{{ col.head }}</div>
+          <ul style="list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-direction: column; gap: 10px;">
+            <sc-for list="{{ col.items }}" as="it" hint-placeholder-count="4">
+              <li><a href="#" style="font-family: var(--font-body); font-size: 14px; color: var(--ink-2); text-decoration: none; transition: color 140ms var(--ease-standard);" style-hover="color: var(--light);">{{ it }}</a></li>
+            </sc-for>
+          </ul>
+        </div>
+      </sc-for>
+    </div>
+    <div style="max-width: 1100px; margin: 48px auto 0; padding-top: 22px; border-top: 1px solid var(--border-hairline); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+      <span style="font-family: var(--font-label); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint);">© 2026 Soltere · 2018—2026</span>
+      <span style="font-family: var(--font-label); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint);">Not here to compete — here to elevate</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1200, &quot;height&quot;: 900}, &quot;theme&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;graphite&quot;, &quot;midnight&quot;, &quot;daylight&quot;, &quot;sepia&quot;], &quot;default&quot;: &quot;graphite&quot;, &quot;tsType&quot;: &quot;'graphite' | 'midnight' | 'daylight' | 'sepia'&quot;}, &quot;accentHue&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;ember&quot;, &quot;plasma&quot;, &quot;solar&quot;, &quot;crimson&quot;, &quot;silver&quot;], &quot;default&quot;: &quot;ember&quot;, &quot;tsType&quot;: &quot;'ember' | 'plasma' | 'solar' | 'crimson' | 'silver'&quot;}, &quot;emberAccent&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;reserve&quot;, &quot;headline&quot;, &quot;mono&quot;], &quot;default&quot;: &quot;reserve&quot;, &quot;tsType&quot;: &quot;'reserve' | 'headline' | 'mono'&quot;}, &quot;fontPairing&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;classic&quot;, &quot;editorial&quot;, &quot;geometric&quot;], &quot;default&quot;: &quot;classic&quot;, &quot;tsType&quot;: &quot;'classic' | 'editorial' | 'geometric'&quot;}, &quot;textureStyle&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;none&quot;, &quot;lattice&quot;, &quot;rings&quot;, &quot;grid&quot;, &quot;starfield&quot;], &quot;default&quot;: &quot;none&quot;, &quot;tsType&quot;: &quot;'none' | 'lattice' | 'rings' | 'grid' | 'starfield'&quot;}, &quot;textureStrength&quot;: {&quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 35, &quot;min&quot;: 0, &quot;max&quot;: 100, &quot;step&quot;: 5, &quot;tsType&quot;: &quot;number&quot;}, &quot;scale&quot;: {&quot;editor&quot;: &quot;float&quot;, &quot;default&quot;: 1, &quot;min&quot;: 0.85, &quot;max&quot;: 1.3, &quot;step&quot;: 0.05, &quot;tsType&quot;: &quot;number&quot;}, &quot;sharpness&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;surgical&quot;, &quot;sharp&quot;, &quot;soft&quot;], &quot;default&quot;: &quot;surgical&quot;, &quot;tsType&quot;: &quot;'surgical' | 'sharp' | 'soft'&quot;}, &quot;heroAlign&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;center&quot;, &quot;left&quot;], &quot;default&quot;: &quot;center&quot;, &quot;tsType&quot;: &quot;'center' | 'left'&quot;}, &quot;sectionRhythm&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;airy&quot;, &quot;tight&quot;], &quot;default&quot;: &quot;airy&quot;, &quot;tsType&quot;: &quot;'airy' | 'tight'&quot;}, &quot;showStory&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;}, &quot;revealOnScroll&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { email: '', submitted: false };
+
+  applyTokens() {
+    const root = document.documentElement;
+    const set = (k, v) => root.style.setProperty(k, v);
+
+    // ---- Tone / theme: redefine the whole palette ----
+    const themes = {
+      graphite: { g:'#14151A', gd:'#0D0E12', s:'#20222B', sr:'#2A2D38', ln:'#353947', sv:'#9AA3B0', svd:'#6B7280', lt:'#ECEDEF', i1:'#ECEDEF', i2:'#B7BCC6', i3:'#828896', i4:'#565C68', hb:'rgba(20,21,26,0.72)' },
+      midnight: { g:'#0A0F1A', gd:'#05080F', s:'#121A2B', sr:'#1A2438', ln:'#26324A', sv:'#8FA0BC', svd:'#5A6B86', lt:'#E8ECF5', i1:'#E8ECF5', i2:'#AEB9CE', i3:'#7886A0', i4:'#4C586E', hb:'rgba(8,12,22,0.74)' },
+      daylight: { g:'#E9EAEE', gd:'#DCDEE4', s:'#FFFFFF', sr:'#F3F4F7', ln:'#CBD0D9', sv:'#5E6675', svd:'#9097A4', lt:'#191B21', i1:'#191B21', i2:'#3C424E', i3:'#5E6675', i4:'#9097A4', hb:'rgba(233,234,238,0.8)' },
+      sepia:    { g:'#17120F', gd:'#0E0A08', s:'#241B16', sr:'#2E231C', ln:'#3D2F25', sv:'#B59A86', svd:'#7C6655', lt:'#F0E7DF', i1:'#F0E7DF', i2:'#CDB9AA', i3:'#9A8675', i4:'#6A5648', hb:'rgba(23,18,15,0.74)' },
+    };
+    const t = themes[this.props.theme ?? 'graphite'] || themes.graphite;
+    set('--graphite', t.g); set('--graphite-deep', t.gd); set('--surface', t.s); set('--surface-raised', t.sr);
+    set('--line', t.ln); set('--silver', t.sv); set('--silver-dim', t.svd); set('--light', t.lt);
+    set('--ink-1', t.i1); set('--ink-2', t.i2); set('--ink-3', t.i3); set('--ink-4', t.i4);
+    set('--header-bg', t.hb);
+
+    // ---- Accent hue: redefine what the warm spark IS ----
+    const hues = {
+      ember:   { e:'#D5613C', es:'#E8845F', ed:'#B44C2C', on:'#FBEDE7' },
+      plasma:  { e:'#3CA6D5', es:'#5FC3E8', ed:'#2C7FB4', on:'#E7F4FB' },
+      solar:   { e:'#D8A23A', es:'#ECC062', ed:'#B9842A', on:'#1A1206' },
+      crimson: { e:'#D33C4E', es:'#E85F6F', ed:'#B42C3C', on:'#FBE7EA' },
+      silver:  { e:'#9AA3B0', es:'#C2C8D2', ed:'#6B7280', on:'#14151A' },
+    };
+    const h = hues[this.props.accentHue ?? 'ember'] || hues.ember;
+    set('--ember', h.e); set('--ember-soft', h.es); set('--ember-deep', h.ed); set('--text-on-ember', h.on);
+
+    // eyebrow honours the single-spark rule
+    const ember = this.props.emberAccent ?? 'reserve';
+    set('--eyebrow-accent', ember === 'reserve' ? 'var(--ember-soft)' : 'var(--silver)');
+
+    // ---- Section rhythm ----
+    set('--sec-pad-y', (this.props.sectionRhythm ?? 'airy') === 'tight' ? '64px' : '96px');
+
+    // ---- Sharpness: corner radii across every DS component ----
+    const radii = { surgical:['2px','4px','8px'], sharp:['0px','0px','0px'], soft:['7px','11px','18px'] }[this.props.sharpness ?? 'surgical'] || ['2px','4px','8px'];
+    set('--radius-sm', radii[0]); set('--radius-md', radii[1]); set('--radius-lg', radii[2]);
+
+    // ---- Scale: size of the display type ----
+    const sc = this.props.scale ?? 1;
+    const cl = (a, b, c) => `clamp(${(a*sc).toFixed(1)}px, ${(b*sc).toFixed(2)}vw, ${(c*sc).toFixed(1)}px)`;
+    set('--h-hero', cl(52,8,92)); set('--h-quote', cl(34,5,54)); set('--h-story', cl(34,5,50));
+    set('--h-spec', cl(32,4.5,46)); set('--h-reserve', cl(38,5.5,56));
+
+    // ---- Font pairing ----
+    const fonts = {
+      classic:   { d:"'Cormorant Garamond', 'Times New Roman', serif", b:"'Inter', system-ui, sans-serif" },
+      editorial: { d:"'Newsreader', Georgia, serif", b:"'Inter', system-ui, sans-serif" },
+      geometric: { d:"'Space Grotesk', system-ui, sans-serif", b:"'Inter', system-ui, sans-serif" },
+    };
+    const f = fonts[this.props.fontPairing ?? 'classic'] || fonts.classic;
+    set('--font-display', f.d); set('--font-body', f.b);
+
+    // ---- Texture: pattern + strength ----
+    const strength = Math.max(0, Math.min(1, (this.props.textureStrength ?? 35) / 100));
+    const tex = {
+      none:      { img:'none', size:'auto', max:0 },
+      lattice:   { img:'repeating-linear-gradient(60deg, rgba(150,160,180,0.55) 0 1px, transparent 1px 15px), repeating-linear-gradient(-60deg, rgba(150,160,180,0.5) 0 1px, transparent 1px 19px), repeating-linear-gradient(0deg, rgba(150,160,180,0.35) 0 1px, transparent 1px 27px)', size:'auto', max:0.9 },
+      rings:     { img:'repeating-radial-gradient(circle at 50% 30%, transparent 0 17px, rgba(150,160,180,0.5) 17px 18px)', size:'auto', max:0.85 },
+      grid:      { img:'repeating-linear-gradient(0deg, rgba(150,160,180,0.5) 0 1px, transparent 1px 30px), repeating-linear-gradient(90deg, rgba(150,160,180,0.5) 0 1px, transparent 1px 30px)', size:'auto', max:0.7 },
+      starfield: { img:'radial-gradient(rgba(190,200,214,0.95) 1px, transparent 1.7px)', size:'24px 24px', max:0.95 },
+    };
+    const x = tex[this.props.textureStyle ?? 'none'] || tex.none;
+    set('--hero-texture-image', x.img);
+    set('--hero-texture-size', x.size);
+    set('--hero-texture-opacity', String(x.max * strength));
+  }
+
+  componentDidUpdate() {
+    this.applyTokens();
+  }
+
+  componentDidMount() {
+    this.applyTokens();
+    const motion = this.props.revealOnScroll ?? true;
+    const els = Array.from(document.querySelectorAll('[data-reveal]'));
+    if (!motion || !('IntersectionObserver' in window)) return;
+    els.forEach((el) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(26px)';
+      el.style.transition = 'opacity 700ms var(--ease-out), transform 700ms var(--ease-out)';
+    });
+    const reveal = (el) => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+      if (this._io) this._io.unobserve(el);
+    };
+    this._io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) reveal(e.target); });
+    }, { threshold: 0.12 });
+    els.forEach((el) => this._io.observe(el));
+    // Fail-safe: in non-scrolling embeds the observer never fires for
+    // below-fold sections — guarantee everything becomes visible.
+    this._safety = setTimeout(() => els.forEach(reveal), 1600);
+  }
+
+  componentWillUnmount() {
+    if (this._io) this._io.disconnect();
+    if (this._safety) clearTimeout(this._safety);
+  }
+
+  scrollTo(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - 70;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  renderVals() {
+    const align = this.props.heroAlign ?? 'center';
+    const ember = this.props.emberAccent ?? 'reserve';
+    return {
+      heroAlign: align,
+      heroItems: align === 'center' ? 'center' : 'flex-start',
+      ctaVariant: ember === 'reserve' ? 'ember' : 'primary',
+      headlineEmber: ember === 'headline',
+      headlinePlain: ember !== 'headline',
+      darkLogo: (this.props.theme ?? 'graphite') === 'daylight',
+      lightLogo: (this.props.theme ?? 'graphite') !== 'daylight',
+      showStory: this.props.showStory ?? true,
+      email: this.state.email,
+      submitted: this.state.submitted,
+      notSubmitted: !this.state.submitted,
+      onEmail: (e) => this.setState({ email: e.target.value }),
+      submitWaitlist: (e) => {
+        e.preventDefault();
+        if (this.state.email.includes('@')) this.setState({ submitted: true });
+      },
+      goReserve: () => this.scrollTo('reserve'),
+      goMaterial: () => this.scrollTo('material'),
+      materialPoints: [
+        { n: '01', title: 'Cosmic origin', desc: 'The lattice only forms in the slow cooling of an iron-nickel meteorite drifting through deep space.' },
+        { n: '02', title: 'Surgical craft', desc: 'Cut and finished to surgical-grade tolerances, then set behind anti-reflective sapphire.' },
+        { n: '03', title: 'Built to outlast', desc: '316L stainless steel and a serviceable Miyota movement — a watch made to be handed down.' },
+      ],
+      milestones: [
+        { year: '2018', title: 'The idea', desc: 'A fragment of meteorite, and a question: could the cosmos be worn?' },
+        { year: '2020', title: 'First lattice', desc: 'Early dials cut from real iron-nickel meteorite, revealing the pattern.' },
+        { year: '2022', title: 'Case & movement', desc: '42mm 316L case engineered around the Miyota OS20 chronograph.' },
+        { year: '2024', title: 'Surgical finish', desc: 'Tolerances dialed in; sapphire and anti-reflective coating locked.' },
+        { year: '2026', title: 'Visto, worn', desc: 'Eight years on, the first Soltere ships. A piece of space, worn today.' },
+      ],
+      specs: [
+        { label: 'Case', value: '42mm · 316L stainless steel' },
+        { label: 'Crystal', value: 'Sapphire, anti-reflective coating' },
+        { label: 'Dial', value: 'Meteorite Widmanstätten pattern' },
+        { label: 'Movement', value: 'Miyota OS20 quartz chronograph · 21 jewels' },
+        { label: 'Water resistance', value: '3 ATM' },
+        { label: 'Battery', value: 'Multi-year · serviceable anywhere' },
+        { label: 'Strap', value: 'Steel bracelet · leather add-on' },
+      ],
+      boxItems: ['Steel bracelet', 'Presentation box', '2-yr warranty', 'Sizing tool', 'Microfiber cloth', 'Certificate'],
+      footerCols: [
+        { head: 'Watch', items: ['Soltere Visto', 'The material', 'Specifications', 'Straps'] },
+        { head: 'Company', items: ['Story', 'Mission', 'Press', 'Contact'] },
+        { head: 'Support', items: ['Warranty', 'Servicing', 'Shipping', 'Returns'] },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
